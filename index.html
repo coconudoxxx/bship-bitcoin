@@ -37,13 +37,13 @@ button{font:700 12px "Courier New",monospace;background:var(--ui);color:var(--ui
 #datawait b{display:block;margin-bottom:4px;color:#8dffd0;font:700 12px/1.2 "Courier New",monospace;letter-spacing:.8px}
 #datawait span{color:#9fb0c4}
 @media (max-width:560px){#h{max-width:calc(100% - 166px);left:8px;transform:none;text-align:left}#topr{gap:5px}#dm{padding:0 8px;font-size:9px}}
-#ui:not(.open) [data-f],#ui:not(.open) #rm,#ui:not(.open) #vl{display:none}
+#ui:not(.open) [data-f],#ui:not(.open) #rm,#ui:not(.open) #hb,#ui:not(.open) #vl{display:none}
 #ui{gap:8px}#ui button{border:1px solid #8899bb55;border-radius:8px;padding:10px 12px;box-shadow:0 3px 0 #0008,0 8px 18px #0006;transition:transform .12s,filter .12s}
 #ui button:hover{filter:brightness(1.18)}#ui button:active{transform:translateY(2px);box-shadow:0 1px 0 #0008}
 button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}#rmc{border-radius:12px;box-shadow:0 18px 50px #000a}
 @media (prefers-reduced-motion:reduce){#ui button{transition:none}}
 </style></head><body><canvas id="c"></canvas><div id="h">Arrastra y pellizca para explorar · tamaño del animal = vB · color = sat/vB · primero se llena el cofre y después se mina</div>
-<div id="topr"><button id="dm" type="button" aria-label="Datos simulados: pasar a modo real" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="dmt">SIMULADO</span></button><button id="dn" type="button" aria-label="Modo luna: pasar a día" aria-pressed="false"><span id="dni" aria-hidden="true">☾</span></button></div><div id="datawait" role="status" aria-live="polite"><b>MODO REAL</b><span>Sin datos de BRK. La escena no inventa transacciones ni bloques mientras espera.</span></div><div id="ui"><button id="mn" type="button" aria-expanded="false">☰ Menú</button><button data-f="all">🌌 Todo</button><button data-f="cal">🔥 Calderas</button><button data-f="red">🐟 Red</button><button data-f="blq">🔒 Bloque</button><button data-f="cad">⛓ Cadena</button><button data-f="ras">🧱 Rastro</button><button data-f="utxo">UTXO</button><button id="uxb" type="button">📚 UTXO explorer</button><button data-f="nod">📡 Nodos</button><button data-f="boy">🛟 Boyas</button><button id="rm" aria-expanded="false">Léeme</button><button id="p">+</button><button id="m">−</button><button id="pz">⏸ Pausa</button><button id="st">⏭ Paso</button><button id="vl" aria-pressed="false" aria-label="Media velocidad">½×</button></div>
+<div id="topr"><button id="dm" type="button" aria-label="Datos simulados: pasar a modo real" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="dmt">SIMULADO</span></button><button id="dn" type="button" aria-label="Modo luna: pasar a día" aria-pressed="false"><span id="dni" aria-hidden="true">☾</span></button></div><div id="datawait" role="status" aria-live="polite"><b>MODO REAL</b><span>Sin datos de BRK. La escena no inventa transacciones ni bloques mientras espera.</span></div><div id="ui"><button id="mn" type="button" aria-expanded="false">☰ Menú</button><button data-f="all">🌌 Todo</button><button data-f="cal">🔥 Calderas</button><button data-f="red">🐟 Red</button><button data-f="blq">🔒 Bloque</button><button data-f="cad">⛓ Cadena</button><button data-f="ras">🧱 Rastro</button><button data-f="utxo">UTXO</button><button id="uxb" type="button">📚 UTXO explorer</button><button data-f="nod">📡 Nodos</button><button data-f="boy">🛟 Boyas</button><button id="hb" type="button">🪧 Cartel</button><button id="rm" aria-expanded="false">Léeme</button><button id="p">+</button><button id="m">−</button><button id="pz">⏸ Pausa</button><button id="st">⏭ Paso</button><button id="vl" aria-pressed="false" aria-label="Media velocidad">½×</button></div>
 <div id="rmp" role="dialog" aria-modal="false" aria-labelledby="rmt"><div id="rmc"><div class="rmh"><h2 id="rmt">Léeme · qué es cada cosa en la escena</h2><button id="rmx" aria-label="Cerrar">Cerrar</button></div>
 <p>Esta escena muestra qué hace un nodo de Bitcoin: recibe transacciones, las comprueba, forma un bloque y actualiza su estado. Es una maqueta: tamaños y tiempos están comprimidos y no valida firmas ni calcula hashes.</p>
 <h3>La red</h3>
@@ -65,7 +65,7 @@ button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}#rmc{border-ra
 <p><b>Fuente</b> — toca SIMULADO/REAL, junto al sol/luna, y elige mempool.space, bitview.space o tu BRK local. mempool.space se consulta cada 20 s y además avisa por WebSocket; bitview, cada 10 s; BRK, cada 5 s.</p>
 <p><b>Al llegar un bloque</b> — unos 7 s después de conectar se repasa el último, y luego cada bloque nuevo. El ciclo de 24 s se repite con una muestra de sus tx (unas 24). Ese bloque ya está minado: los nonces y el golpe de prensa son una reconstrucción.</p>
 <p><b>Qué es real</b> — altura, pool, número de tx, comisiones totales, entradas y salidas del bloque, y la previsión de la mempool. El movimiento de peces, personas y barcos es ilustrativo.</p>
-<p><b>Marcador</b> — indica si espera o repite un bloque, cuántas tx hay en la mempool y en el mar, y la conexión. «Boyas exactas» cuenta las columnas con lista real de tx; las demás se estiman.</p>
+<p><b>Marcador</b> — indica si espera o repite un bloque, cuántas tx hay en la mempool y en el mar, y la conexión. «Mempool» suma las tx de los bloques previstos; «dibujadas» son solo las de las 10 columnas, incluidas las estimadas; «listas» indica de cuántos bloques previstos se ha recibido la lista real, que puede no ser la última. La hora es la de la última consulta.</p>
 <p><b>⟳ Recarga</b> — cada cuántos segundos (5, 10, 20 o 60) se repintan las columnas que han cambiado. No cambia la frecuencia de consulta de arriba.</p>
 <p><b>▦ Próximo bloque</b> — mapa de las tx del siguiente bloque previsto.</p>
 <h3>El mar y las boyas</h3>
@@ -97,6 +97,7 @@ button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}#rmc{border-ra
 <h3>Controles</h3>
 <p><b>Cámara</b> — arrastra, pellizca o usa + y −. Menú ofrece las vistas Todo, Calderas, Red, Bloque, Cadena, Rastro, UTXO, Boyas y Nodos.</p>
 <p><b>Tiempo</b> — Pausa, Paso (salta y explica el siguiente momento) y ½×, para el modo simulado. El sol/luna cambia la luz.</p>
+<p><b>🪧 Cartel</b> — en el Menú, muestra u oculta los cuadros del paso y del marcador. Oculto, tampoco verás sus avisos de conexión.</p>
 <p><b>📚 UTXO explorer</b> — reparte los bitcoins según su precio cuando se movieron por última vez (URPD). «EJEMPLO SIMULADO» significa cifras inventadas.</p>
 </div></div>
 <script>
@@ -1381,10 +1382,10 @@ function legend(){const n=BANDS.length,sw=Math.min(30,(W-60)/n),w=n*sw+44,x=W-w-
  BANDS.forEach((b,i)=>{const X=x+42+i*sw;g.fillStyle=b[2];g.fillRect(X,y+2,sw-1,12);g.fillStyle='#06101c';
   g.fillText(String(i?BANDS[i-1][0]:0).replace(/^0\./,'.')+(i==n-1?'+':''),X+sw/2,y+11,sw-1)});g.textAlign='left'}
 function stepInfo(){const p=cp,used=SEL.reduce((a,s)=>a+(qt(p)>=s.t0+.8?s.f.vb:0),0),k=Math.floor(t*6);
- return p<9.6?['1/6 · ELEGIR Y PESAR',used+'/'+CAP+' vB · cada tx deja su ficha de fee']
+ return p<9.6?['1/6 · ELEGIR Y PESAR',RP?'muestra: '+num(used)+' vB'+(RT.rb.weight?' · bloque real: '+num(Math.round(RT.rb.weight/4))+' vB':''):used+'/'+CAP+' vB · cada tx deja su ficha de fee']
  :p<T_HASH?['2/6 · ARMAR REPORTE CAJA','cabecera + vale coinbase sin cobrar']
  :p<T_MINE?['3/6 · ENGANCHAR HASH ANTERIOR','plantilla fijada · prev '+blockHash(cn-1)+'…']
- :p<T_FOUND?['4/6 · MINAR','nonce '+hexRnd(k+31,8)+' → '+badHash(k)+'… no']
+ :p<T_FOUND?RP?['4/6 · MINAR (reconstrucción)','ya estaba minado · nonce real '+(RT.rb.nonce??'—')]:['4/6 · MINAR','nonce '+hexRnd(k+31,8)+' → '+badHash(k)+'… no']
  :p<T_DROP?['5/6 · NONCE VÁLIDO Y PRENSA','hash '+blockHash(cn)+' · el vale ya vale']
  :['6/6 · PROPAGAR Y MUTAR UTXO','cofre a la cadena · diff al estado UTXO']}
 function stepHud(){const[a,b]=stepInfo(),col=cp>=T_FOUND&&cp<T_OUT?'#3dff8a':'#ffd23f';
@@ -1416,6 +1417,7 @@ function nodos(b){const p=cp,live=dataMode==='sim'||RP,on=live||!!RT.b,px=1/cam.
   txt('NODO '+(k+1),x,299,'#c9d3e0',7*s)});
  for(const k of[0,1]){const[x,s]=NODOS[k],[x2,s2]=NODOS[k+1],A=[x+10*s,290-35*s],B=[x2+10*s2,290-35*s2],C=[(x+x2)/2,215];
   link(A,C,B,'rgba(141,255,208,.35)');if(on)dot(pt(A,C,B,(fxT*(relay?.9:.25)+k*.3)%1),relay?d*1.8:d,relay?'#ffd23f':'#8dffd0')}}
+let CARTEL=true;try{CARTEL=localStorage.getItem('barco-cartel')!=='0'}catch(e){}
 function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
  clock(dt);const np=P.length;
  if(dataMode!=='sim'||!paused)fxT+=dt*(dataMode==='sim'?slow:1);
@@ -1435,7 +1437,7 @@ function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
  const sea=cam.z<ZN()||cam.x>1000;
  if(sea){const cs=[0,1,2].map(i=>{const v=medOf(i);return v==null?'—':v});
   plateC('PRÓXIMOS BLOQUES · '+cs.join(' · ')+' sat/vB',W,86,'#8dffd0',1,10)}
- if(sea)legend();seaKey();if(dataMode==='sim'||RP)stepHud();if(dataMode!=='sim')realHud();
+ if(sea)legend();seaKey();if(CARTEL){if(dataMode==='sim'||RP)stepHud();if(dataMode!=='sim')realHud()}else if(dataMode==='sim')explain();
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 // ---------- controles
@@ -1487,6 +1489,8 @@ function explain(){if(!paused||dataMode!=='sim')return;const p=cp,
 const ui=document.getElementById('ui'),mn=document.getElementById('mn');
 const menu=v=>{ui.classList.toggle('open',v);mn.textContent=v?'✕ Cerrar':'☰ Menú';mn.setAttribute('aria-expanded',v?'true':'false')};let mo=false;
 mn.onclick=()=>{mo=!mo;menu(mo);hide()};
+const hb=document.getElementById('hb'),hbText=()=>{hb.textContent='🪧 Cartel: '+(CARTEL?'sí':'no');hb.setAttribute('aria-pressed',String(CARTEL))};hbText();
+hb.onclick=()=>{CARTEL=!CARTEL;try{localStorage.setItem('barco-cartel',CARTEL?'1':'0')}catch(e){}hbText();mo=false;menu(false);hide()};
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{tgt=FO[b.dataset.f]();mo=false;menu(false);hide()});
 const dn=document.getElementById('dn'),dni=document.getElementById('dni');
 const dm=document.getElementById('dm'),dmt=document.getElementById('dmt'),datawait=document.getElementById('datawait');
@@ -1804,9 +1808,9 @@ function realTick(dt){const now=Date.now()/1000,k=Math.min(1,dt);
   f.x+=(f.hx-f.x)*k;f.y+=(f.hy+Math.sin(now+f.ph)*12-f.y)*k}}
 function realHud(){const b=RT.b,pb=RT.pb;if(!b||!pb)return;
  const all=pb.reduce((a,x)=>a+x.nTx,0),drawn=BL.reduce((a,c)=>a+c.reduce((z,m)=>z+m.list.length,0),0);
- const L=[RP?'MINADO #'+RT.rb.height+' · '+(RT.rb.extras?.pool?.name||'')+' · '+num(RT.n)+' tx':'ESPERANDO EL BLOQUE #'+(b.height+1),
-  'mempool '+num(all)+' tx · en el mar '+num(drawn)+' · boyas exactas '+RT.blk.filter(Boolean).length+'/'+pb.length,
-  RT.err?'SIN CONEXIÓN · datos de las '+RT.at:RT.behind>0?'BRK sincronizando: faltan '+RT.behind:conf.src==='mempool'&&RT.ws?.readyState!==1?'sin WebSocket con mempool.space':'actualizado '+RT.at+' · recarga en '+Math.max(0,Math.ceil((RT.next-Date.now())/1000))+' s'];
+ const L=[RP?'REPASO DEL BLOQUE #'+RT.rb.height+' · '+(RT.rb.extras?.pool?.name||'')+' · '+num(RT.rb.tx_count||RT.n)+' tx':'ESPERANDO EL BLOQUE #'+(b.height+1),
+  'mempool '+num(all)+' tx · dibujadas '+num(drawn)+' · listas '+RT.blk.slice(0,pb.length).filter(Boolean).length+'/'+pb.length,
+  RT.err?'SIN CONEXIÓN · datos de las '+RT.at:RT.behind>0?'BRK sincronizando: faltan '+RT.behind:conf.src==='mempool'&&RT.ws?.readyState!==1?'sin WebSocket con mempool.space':'consultado '+RT.at+' · repinta en '+Math.max(0,Math.ceil((RT.next-Date.now())/1000))+' s'];
  const w=Math.min(W-16,380),y=RP?154:116;g.fillStyle='rgba(6,10,24,.85)';g.fillRect((W-w)/2,y,w,48);g.textAlign='center';g.font='700 11px "Courier New",monospace';
  L.forEach((l,i)=>{g.fillStyle=i?'#fff':'#8dffd0';g.fillText(l,W/2,y+14+i*14,w-12)});g.textAlign='left'}
 function fishAt(x,y,tol){let best=null,bd=tol;
