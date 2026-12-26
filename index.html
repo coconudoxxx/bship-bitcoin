@@ -65,7 +65,8 @@ button:focus-visible{outline:2px solid #ffd23f;outline-offset:2px}#rmc{border-ra
 <p><b>Fuente</b> — toca SIMULADO/REAL, junto al sol/luna, y elige mempool.space, bitview.space o tu BRK local. mempool.space se consulta cada 20 s y además avisa por WebSocket; bitview, cada 10 s; BRK, cada 5 s.</p>
 <p><b>Al llegar un bloque</b> — unos 7 s después de conectar se repasa el último, y luego cada bloque nuevo. El ciclo de 24 s se repite con una muestra de sus tx (unas 24). Ese bloque ya está minado: los nonces y el golpe de prensa son una reconstrucción.</p>
 <p><b>Qué es real</b> — altura, pool, número de tx, comisiones totales, entradas y salidas del bloque, y la previsión de la mempool. El movimiento de peces, personas y barcos es ilustrativo.</p>
-<p><b>Marcador</b> — indica si espera o repite un bloque, cuántas tx hay en la mempool y en el mar, y la conexión. «Mempool» suma las tx de los bloques previstos; «dibujadas» son solo las de las 10 columnas, incluidas las estimadas; «listas» indica de cuántos bloques previstos se ha recibido la lista real, que puede no ser la última. La hora es la de la última consulta.</p>
+<p><b>Marcador</b> — indica si espera o repite un bloque, cuántas tx hay en la mempool y en el mar, y la conexión. «Mempool» suma las tx de los bloques previstos; «dibujadas» son solo las de las 10 columnas, todas reales; «listas» indica de cuántos bloques previstos se ha recibido la lista real, que puede no ser la última. La hora es la de la última consulta.</p>
+<p><b>Loading…</b> — no se dibujan tx inventadas. Cada espacio de bloque sin lista muestra «Loading» en su centro y lo quita al dibujar sus tx. Si a los 45 s no ha llegado, pone «sin datos». mempool.space las envía por WebSocket; BRK y bitview, por consulta.</p>
 <p><b>⟳ Recarga</b> — cada cuántos segundos (5, 10, 20 o 60) se repintan las columnas que han cambiado. No cambia la frecuencia de consulta de arriba.</p>
 <p><b>▦ Próximo bloque</b> — mapa de las tx del siguiente bloque previsto.</p>
 <h3>El mar y las boyas</h3>
@@ -1437,7 +1438,7 @@ function frame(ms){const dt=Math.min(.05,(ms-last)/1000||0);last=ms;
  const sea=cam.z<ZN()||cam.x>1000;
  if(sea){const cs=[0,1,2].map(i=>{const v=medOf(i);return v==null?'—':v});
   plateC('PRÓXIMOS BLOQUES · '+cs.join(' · ')+' sat/vB',W,86,'#8dffd0',1,10)}
- if(sea)legend();seaKey();if(CARTEL){if(dataMode==='sim'||RP)stepHud();if(dataMode!=='sim')realHud()}else if(dataMode==='sim')explain();
+ if(sea)legend();seaKey();if(CARTEL){if(dataMode==='sim'||RP)stepHud();if(dataMode!=='sim')realHud()}else if(dataMode==='sim')explain();loading();
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 // ---------- controles
@@ -1679,7 +1680,7 @@ function enterReal(){stop();if(dataMode==='sim')RT.sim={q:QTX.slice(),ch:CH.map(
  modeSet('real');dmt.textContent=conf.src==='brk'?'REAL · BRK':conf.src==='bitview'?'REAL · BITVIEW':'REAL · MEMPOOL';
  QTX.length=P.length=MF.length=0;SEL=[];cp=0;goal=null;rideT=null;t=CH[CH.length-1].born+CYC;tip=null;API=base()+'/api';
  if(!ATL.length)init();Q=[];BL=Array.from({length:BN},()=>[]);nextW=1e12;seen=capN;
- wait('Conectando con '+esc(base())+'…');
+ wait('Loading… conectando con '+esc(base())+'…');
  if(conf.src==='mempool')openWS();
  setBands([[.15,'<0.15','#7466a8'],[.3,'0.15-0.3','#5a6ee6'],[.5,'0.3-0.5','#3590f2'],[.75,'0.5-0.75','#22b6e8'],[1,'0.75-1','#1fd3c4'],[1.5,'1-1.5','#27c985'],[2,'1.5-2','#55c944'],[3,'2-3','#a6da35'],[5,'3-5','#ebe03a'],[8,'5-8','#fab72a'],[12,'8-12','#f8842a'],[20,'12-20','#f05033'],[50,'20-50','#e32a6c'],[1e9,'50+','#d952e0']]);rf.hidden=false;RT.next=Date.now()+rfSec*1000;RT.t0=Date.now();qsp=1e9;gT=-99;ghost=[];RT.painter=setInterval(paint,700);pbb.hidden=false;poll(RT.gen)}
 function openWS(){const w=RT.ws=new WebSocket('wss://mempool.space/api/v1/ws'),track=i=>w.readyState===1&&w.send('{"track-mempool-block":'+i+'}');let j=0;const missing=()=>{const n=RT.pb?.length||8;for(let i=0;i<n;i++)if(!RT.blk[i])return i};
@@ -1771,14 +1772,29 @@ function placeCol(i,txs){Q=Q.filter(s=>!BL[i].includes(s));let y=SY;
  const m0=BL[i][0];if(m0){let n=0;for(const f of m0.list){f.nw=m0.anim&&f.mv==2&&RT.fresh.delete(f.txid);if(f.nw)n++}m0.nN=n;m0.t0=Date.now()}
  for(const m of BL[i]){m.b=i;m.x=m.gx=BUX[i]-150;m.y=m.gy=y;y+=m.h;Q.push(m)}}
 // el resto de la mempool (último bloque previsto) sigue en las boyas 8 a 10
-// relleno inmediato con las estadísticas de cada bloque previsto, hasta que llegan sus tx reales
-function estim(b,vb){const r=b.feeRange,n=Math.round(b.nTx*vb/b.blockVSize),avg=b.blockVSize/b.nTx;
- return Array.from({length:n},(_,j)=>{const u=(1-j/n)*(r.length-1),k=Math.min(r.length-2,u|0);return{vsize:Math.max(70,avg*(.3+Math.random()*1.4)),rate:r[k]+(r[k+1]-r[k])*(u-k)||.1}})}
+// sin tx inventadas: cada columna queda vacía hasta que llega su lista real; aquí se piden todas
+async function fill(gen){if(RT.busy===gen||!RT.pb)return;RT.busy=gen;RT.lerr=0;
+ for(let i=0;i<RT.pb.length&&gen===RT.gen;i++){if(RT.blk[i])continue;
+  try{const q=await get('/mempool-blocks/'+i);if(gen===RT.gen)setBlk(i,q.transactions)}
+  catch(e){RT.lerr=1;if(!i)await template(gen).catch(()=>{})}}
+ setTimeout(()=>{if(RT.busy===gen)RT.busy=0},3000)}
+// un «Loading» en el centro de cada espacio de bloque sin lista; desaparece al representarse
+function loading(){const pb=RT.pb;if(dataMode==='sim'||!pb?.length)return;
+ const late=Date.now()-RT.t0>45000,hold=RT.replay&&t%CYC<4,h=Math.max(...BL.map(c=>c.reduce((a,m)=>a+m.h,0)))||500;
+ g.font='700 11px "Courier New",monospace';g.textAlign='center';
+ for(let i=0;i<BN;i++){const j=Math.min(i,pb.length-1);
+  if(BL[i].length||pb[j].blockVSize-(i-j)*MVB<=0||RT.blk[j]&&(!RT.dirty.has(j)||!i&&hold))continue;
+  const[x,top]=sc(BUX[i],SY),y=(Math.max(top,0)+Math.min(sc(0,SY+h)[1],H))/2;
+  if(x<-40||x>W+40||top>H)continue;
+  const off=late&&!RT.blk[j],m=off?'sin datos':'Loading'+'.'.repeat(1+Math.floor(Date.now()/400)%3);
+  g.fillStyle='rgba(6,10,24,.8)';g.fillRect(x-38,y-13,76,20);g.fillStyle=off?'#8d97a6':'#ffd23f';g.fillText(m,x,y+1,72)}
+ g.textAlign='left'}
 function paint(){const b=RT.b,pb=RT.pb;if(!b||!pb?.length)return;
  if(RT.done!==b.height&&!RT.replay&&Date.now()-RT.t0>7000){RT.done=b.height;replay(b)}
  const hold=RT.replay&&t%CYC<4;
  for(let i=0;i<BN;i++){if(BL[i].length||(!i&&hold))continue;const j=Math.min(i,pb.length-1),left=pb[j].blockVSize-(i-j)*MVB;if(left<=0)continue;
-  if(RT.blk[j]){if(!i)RT.dirty.add(0)}else placeCol(i,estim(pb[j],Math.min(MVB,left)))}
+  if(RT.blk[j]&&!i)RT.dirty.add(0)}
+ if(conf.src!=='mempool'&&[...pb.keys()].some(i=>!RT.blk[i]))fill(RT.gen); // mempool.space: solo WebSocket, no tiene consulta por bloque
  if(Date.now()>=RT.next){RT.next=Date.now()+rfSec*1000;RT.due=new Set(RT.dirty);
   if(conf.src==='mempool'&&RT.ws?.readyState===1&&pb.length>1)RT.ws.send('{"track-mempool-block":'+(1+RT.j++%(pb.length-1))+'}')}
  // la primera carga real entra al momento; los cambios, en cada recarga
@@ -1821,8 +1837,7 @@ function fishAt(x,y,tol){let best=null,bd=tol;
 cv.addEventListener('pointerup',e=>{if(dataMode==='sim'||cam.z<.2||!tap0||Math.hypot(e.clientX-tap0[0],e.clientY-tap0[1])>8)return;
  const hit=fishAt((e.clientX-W/2)/cam.z+cam.x,(e.clientY-H/2)/cam.z+cam.y,(e.pointerType==='mouse'?6:16)/cam.z);if(!hit)return;
  if(hit.f.txid)return showTx(hit.f.txid,hit.i);
- const k=Math.min(hit.i,(RT.pb?.length||1)-1),gen=RT.gen;req++;show('<p>Este pez aún es una estimación. Pidiendo las transacciones reales de ese bloque; vuelve a tocarlo en unos segundos.</p>');
- get('/mempool-blocks/'+k).then(q=>{if(gen===RT.gen)setBlk(k,q.transactions)}).catch(fail)});
+});
 dm.onclick=()=>{box.hidden=false;$id('surl').value=conf.url;box.querySelector(`[value=${['brk','bitview'].includes(conf.src)?conf.src:'mempool'}]`).checked=true;hide()};
 $id('sx').onclick=()=>box.hidden=true;
 $id('ssim').onclick=()=>{box.hidden=true;leaveReal();API=base()+'/api'};
