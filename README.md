@@ -2,6 +2,22 @@
 
 Una escena interactiva en pixel art que representa la minería de Bitcoin, las transacciones, la mempool y la cadena de bloques como un barco industrial. Incluye una guía dentro de la propia escena.
 
+## Capturas de pantalla
+
+Las capturas muestran la escena en modo simulado.
+
+### Vista general
+
+![Vista general del barco y la mempool](docs/images/escena-general.png)
+
+### Sala de minería
+
+![Detalle de las calderas y la sala ASIC](docs/images/sala-mineria.png)
+
+### Biblioteca UTXO
+
+![Detalle de la biblioteca de salidas sin gastar](docs/images/biblioteca-utxo.png)
+
 ## Archivos
 
 - [index.html](index.html) — versión publicada de la escena, correspondiente al HTML incluido en `pentagono420.bat`.
